@@ -1,0 +1,19 @@
+# Copia a terraform.tfvars (ignorado por Git) y completa LOCALMENTE.
+aws_region = "us-east-1"
+project = "aguafix-iii"
+docker_user = "paugonzr"
+ssh_public_key_path = "C:/Users/TU_USUARIO/.ssh/aguafix-iii.pub"
+ssh_private_key_path = "C:/Users/TU_USUARIO/.ssh/aguafix-iii"
+# GitHub hosted runners requieren acceso SSH: usa 0.0.0.0/0 para la demo,
+# o un runner con IP fija y restringe este CIDR.
+ssh_cidr = "0.0.0.0/0"
+noip_username = ""
+noip_password = ""
+noip_hostname = "pgrpetradarapi.ddns.net"
+db_password = ""
+jwt_secret = ""
+mailer_user = ""
+mailer_token = ""
+# Para la demo: permite eliminar el bucket CON sus imágenes al hacer destroy.
+allow_destroy_bucket = true
+crew_email = ""

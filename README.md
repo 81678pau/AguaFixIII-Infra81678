@@ -47,7 +47,7 @@ terraform output bucket
 - `DOCKER_PASSWORD`: token Docker Hub con escritura.
 - `EC2_HOST`: IP del output de Terraform.
 - `EC2_SSH_KEY`: contenido completo de la privada local.
-- `EC2_KNOWN_HOSTS`: entrada obtenida con `ssh-keyscan -H IP_PUBLICA`. Verifica su huella contra la clave del log de arranque de EC2 antes de guardarla. El workflow exige StrictHostKeyChecking.
+- `EC2_KNOWN_HOSTS`: entrada `IP_PUBLICA ssh-ed25519 CLAVE_PUBLICA_DEL_HOST`. Obtén la clave pública desde el log de arranque de EC2 usando AWS CLI o la consola de AWS. En clientes compatibles también puedes usar `ssh-keyscan`, comprobando la huella contra ese log. El workflow exige StrictHostKeyChecking.
 
 No muestres esos secretos en el video. Haz un push después de configurarlos y verifica que Deploy over SSH no se haya omitido.
 
@@ -70,3 +70,5 @@ Revisa y confirma cuando hayas terminado de grabar. El ejemplo incluye `allow_de
 Conserva `.terraform.lock.hcl` en Git. Ignora `.terraform/`, `terraform.tfvars`, `*.auto.tfvars`, estados, planes y llaves.
 
 Referencias: [No-IP](https://developer.noip.com/reference/nic_update), [Compose pull](https://docs.docker.com/reference/cli/docker/compose/pull/), [Terraform EC2](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/instance).
+
+Los archivos Linux de cloud-init se normalizan a LF aunque Terraform se ejecute desde Windows. Una prueba automatizada verifica que no contengan retornos CR.

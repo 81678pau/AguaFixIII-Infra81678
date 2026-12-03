@@ -37,7 +37,7 @@ locals {
     {
       path        = "/opt/aguafix/noip.json"
       permissions = "0600"
-      content     = jsonencode({ username = var.noip_username, password = var.noip_password, hostname = var.noip_hostname })
+      content     = jsonencode({ username = var.noip_username, password = var.noip_password, hostname = var.noip_hostname, contact = var.mailer_user })
     },
     {
       path        = "/opt/aguafix/noip-update.py"

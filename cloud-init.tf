@@ -105,7 +105,7 @@ locals {
   cloud_init = "#cloud-config\n${yamlencode({
     package_update = true
     packages       = ["docker.io", "docker-compose-v2", "python3", "curl"]
-    write_files    = [for f in local.files : merge(f, { owner = "root:root", content = base64encode(f.content), encoding = "b64" })]
+    write_files    = [for f in local.files : merge(f, { owner = "root:root", content = base64encode(replace(f.content, "\r\n", "\n")), encoding = "b64" })]
     runcmd = [
       ["systemctl", "enable", "--now", "docker"],
       ["systemctl", "daemon-reload"],

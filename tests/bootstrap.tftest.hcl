@@ -36,4 +36,8 @@ run "bootstrap" {
     condition     = alltrue([for f in local.files : f.permissions == "0600" if endswith(f.path, ".env") || endswith(f.path, "noip.json")])
     error_message = "Los archivos con secretos deben ser privados."
   }
+  assert {
+    condition     = alltrue([for f in yamldecode(trimprefix(local.cloud_init, "#cloud-config\n")).write_files : !strcontains(base64decode(f.content), "\r")])
+    error_message = "Los archivos Linux de cloud-init deben usar finales LF."
+  }
 }
